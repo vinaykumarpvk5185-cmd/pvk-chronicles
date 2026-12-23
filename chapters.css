@@ -1,0 +1,34 @@
+/* Reference edition: terminal, strips, timeline and journal */
+.terminal { margin-top: 28px; border: 3px solid var(--line); box-shadow: 7px 7px 0 var(--ink); background: #171512; color: #f7eedc; font-family: var(--typewriter); }
+.terminal-bar { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; background: var(--red); color: #171512; font: 800 12px/1.4 var(--typewriter); }
+.terminal-body { padding: 16px; display: grid; gap: 12px; }
+.terminal p { margin: 0; overflow-wrap: anywhere; }
+.terminal-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.terminal button { font: inherit; padding: 8px 14px; min-height: 42px; background: #f2c84b; color: #171512; border: 0; cursor: pointer; }
+.strip { display: flex; gap: 18px; overflow-x: auto; padding: 8px 8px 16px; margin-top: 12px; }
+.strip-card { flex: 0 0 min(300px, 78%); display: grid; gap: 10px; align-content: start; text-align: left; padding: 18px; min-height: 170px; border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--ink); background: var(--paper-2); color: var(--ink); font: 14px/1.4 var(--typewriter); }
+button.strip-card { cursor: pointer; }
+.strip-card:nth-child(4n+2) { background: #f2c84b; color: #171512; }
+.strip-card:nth-child(4n+3) { background: #9c87b7; color: #171512; }
+.strip-card strong { font: italic 900 32px/.95 var(--display); text-transform: uppercase; }
+.lab, .reel-wrap { margin: 28px 0; }
+.strip-label { font: 800 12px/1.4 var(--typewriter); }
+#lab-detail { padding: 22px; border: 3px solid var(--line); background: var(--paper-2); }
+#lab-detail img { max-width: 100%; }
+.timeline { list-style: none; padding: 0 0 0 22px; margin: 28px 0 0; border-left: 3px solid var(--line); display: grid; gap: 18px; }
+.timeline li::before { content: "✳"; position: relative; left: -31px; margin-right: -12px; color: var(--red); background: var(--paper); }
+.timeline b { font-family: var(--typewriter); margin-right: 8px; }
+.journal { padding-block: 70px; }
+.journal h2 { font: italic 900 clamp(64px, 11vw, 150px)/.85 var(--display); margin: 16px 0; }
+.journal h2 em { color: var(--red); }
+.journal-entry { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin-top: 30px; border: 3px solid var(--line); box-shadow: 7px 7px 0 var(--ink); background: var(--paper-2); }
+.entry-art { display: grid; place-items: center; min-height: 220px; border-right: 3px solid var(--line); background: radial-gradient(rgb(23 21 18 / .25) 25%, transparent 27%) 0 0 / 12px 12px, var(--c, #d83a2e); color: #171512; font: italic 900 clamp(44px, 7vw, 92px)/1 var(--display); }
+.journal-entry:nth-of-type(even) .entry-art { --c: #f2c84b; }
+.entry-copy { padding: 24px; }
+.entry-copy h3 { font: italic 900 clamp(32px, 4vw, 52px)/.95 var(--display); text-transform: uppercase; margin: 8px 0; }
+.entry-copy summary { cursor: pointer; font-weight: 800; padding: 10px 0; }
+@media (min-width: 1001px) { .chapter-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chapter-card:last-child { grid-column: 1 / -1; } }
+@media (max-width: 1320px) { .header-edition { display: none; } }
+@media (max-width: 700px) { .journal-entry { grid-template-columns: 1fr; } .entry-art { min-height: 140px; border-right: 0; border-bottom: 3px solid var(--line); } }
+@media (min-width: 1001px) { .chapter-card strong { font-size: clamp(26px, 2.4vw, 34px); } }
