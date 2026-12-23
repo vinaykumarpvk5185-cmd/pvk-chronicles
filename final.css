@@ -237,3 +237,18 @@
     letter-spacing: 0.018em;
   }
 }
+
+/* Optical correction for the tight italic I–N pair in VINAY.
+   The extra space is applied only after the I, preserving the overall word width
+   and the existing three-line comic composition as much as possible. */
+.cover .hero-name > .name-middle .name-letter-i {
+  display: inline-block;
+  margin-right: 0.075em;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .cover .hero-name > .name-middle .name-letter-i {
+    margin-right: 0.065em;
+  }
+}
