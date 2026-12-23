@@ -218,37 +218,26 @@
   }
 }
 
-/* Fine optical tracking for the hero wordmark: separates tight italic glyphs
-   without changing the stagger, font size, line spacing, or overall layout. */
-.cover .hero-name>span {
-  letter-spacing: 0.012em;
-}
 
+/* Optical correction for the I–N pair in VINAY.
+   The base display font uses strongly negative tracking; neutralize it for this
+   word, disable pair kerning, then add a controlled gap after the I only. */
 .cover .hero-name>.name-middle {
-  letter-spacing: 0.022em;
+  letter-spacing: 0 !important;
+  font-kerning: none;
+}
+
+.cover .hero-name>.name-middle>.name-letter-i {
+  display: inline-block !important;
+  width: auto !important;
+  margin-right: 0.07em;
+  letter-spacing: 0 !important;
+  transform: none !important;
+  vertical-align: baseline;
 }
 
 @media (max-width: 760px) {
-  .cover .hero-name>span {
-    letter-spacing: 0.01em;
-  }
-
-  .cover .hero-name>.name-middle {
-    letter-spacing: 0.018em;
-  }
-}
-
-/* Optical correction for the tight italic I–N pair in VINAY.
-   The extra space is applied only after the I, preserving the overall word width
-   and the existing three-line comic composition as much as possible. */
-.cover .hero-name>.name-middle .name-letter-i {
-  display: inline-block;
-  margin-right: 0.075em;
-  letter-spacing: 0;
-}
-
-@media (max-width: 760px) {
-  .cover .hero-name>.name-middle .name-letter-i {
-    margin-right: 0.065em;
+  .cover .hero-name>.name-middle>.name-letter-i {
+    margin-right: 0.06em;
   }
 }
