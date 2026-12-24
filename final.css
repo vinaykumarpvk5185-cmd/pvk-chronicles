@@ -166,134 +166,131 @@
   }
 }
 
+/* =====================================================================
+   PVK CHRONICLES — COMPLETE HERO TITLE SYSTEM
+   One span per word. No per-letter wrappers, no inherited negative tracking.
+   ===================================================================== */
 
-/* Definitive cover-name separation: use real layout spacing, not line-height alone. */
+.cover .cover-grid,
+.cover .cover-copy {
+  min-width: 0;
+}
+
 .cover .hero-name {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  row-gap: clamp(7px, .7vw, 12px);
-  line-height: 1;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
   overflow: visible;
+  gap: clamp(9px, .9vw, 14px);
+  font-family: var(--display);
+  font-size: clamp(92px, 12vw, 164px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: uppercase;
 }
 
-.cover .hero-name>span {
+/* Each line is a complete word, so CSS cannot stack individual letters. */
+.cover .hero-name>.name-pudi,
+.cover .hero-name>.name-middle,
+.cover .hero-name>.name-kumar {
   display: block;
-  width: fit-content;
-  line-height: .88;
-  margin-block: 0;
-  padding-block: .015em .025em;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: .015em .025em .035em .005em;
+  white-space: nowrap;
+  line-height: .90;
+  letter-spacing: .028em;
+  word-spacing: 0;
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "kern" 1, "liga" 0;
+  transform: skewX(-7deg);
+  transform-origin: left center;
 }
 
+/* Red middle line remains the visual anchor; tracking matches the other words. */
 .cover .hero-name>.name-middle {
   margin-left: .31em;
+  color: var(--red);
+  letter-spacing: .028em;
+  text-shadow: 5px 5px 0 var(--blue);
+  transform: skewX(-7deg) rotate(-2deg);
 }
 
-/* Keep the punctuation attached to KUMAR instead of treating it as a fourth line. */
+/* Period stays inline with KUMAR and does not create a fourth line. */
 .cover .hero-name .name-comma {
   display: inline;
   width: auto;
+  margin: 0 0 0 .015em;
+  padding: 0;
+  color: var(--red);
   line-height: inherit;
+  letter-spacing: 0;
   transform: none;
+}
+
+@media (max-width: 1020px) and (min-width: 761px) {
+  .cover .hero-name {
+    font-size: clamp(84px, 10.6vw, 130px);
+    gap: 10px;
+  }
+
+  .cover .hero-name>.name-pudi,
+  .cover .hero-name>.name-middle,
+  .cover .hero-name>.name-kumar {
+    letter-spacing: .027em;
+  }
 }
 
 @media (max-width: 760px) {
   .cover .hero-name {
-    row-gap: 7px;
+    width: max-content;
+    max-width: 100%;
+    font-size: clamp(83px, 20vw, 142px);
+    gap: 9px;
   }
 
-  .cover .hero-name>span {
-    line-height: .9;
+  .cover .hero-name>.name-pudi,
+  .cover .hero-name>.name-middle,
+  .cover .hero-name>.name-kumar {
+    max-width: 100%;
+    padding-bottom: .04em;
+    line-height: .92;
+    letter-spacing: .024em;
   }
 
   .cover .hero-name>.name-middle {
     margin-left: .22em;
+    letter-spacing: .024em;
   }
 }
 
 @media (max-width: 390px) {
   .cover .hero-name {
-    row-gap: 6px;
-    font-size: clamp(68px, 20.2vw, 79px);
+    font-size: clamp(72px, 20.2vw, 82px);
+    gap: 8px;
+  }
+
+  .cover .hero-name>.name-pudi,
+  .cover .hero-name>.name-middle,
+  .cover .hero-name>.name-kumar {
+    letter-spacing: .021em;
   }
 }
 
-/* Fine optical tracking for the hero wordmark: separates tight italic glyphs
-   without changing the stagger, font size, line spacing, or overall layout. */
-.cover .hero-name>span {
-  letter-spacing: 0.012em;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.cover .hero-name>.name-middle {
-  letter-spacing: 0.022em;
-}
-
-@media (max-width: 760px) {
-  .cover .hero-name>span {
-    letter-spacing: 0.01em;
-  }
-
-  .cover .hero-name>.name-middle {
-    letter-spacing: 0.018em;
+  .cover .hero-name>.name-pudi,
+  .cover .hero-name>.name-middle,
+  .cover .hero-name>.name-kumar {
+    animation: none !important;
+    transition: none !important;
   }
 }
-
-/* PVK hero typography: optical tracking for PUDI and KUMAR.
-   The condensed italic display face needs more room between glyphs.
-   VINAY keeps its existing slightly tighter red treatment. */
-.cover .hero-name > span:first-child,
-.cover .hero-name > span:last-child {
-  letter-spacing: 0.04em;
-  font-kerning: none;
-  font-variant-ligatures: none;
-}
-
-/* Keep the full stop visually attached to KUMAR. */
-.cover .hero-name > span:last-child .name-comma {
-  letter-spacing: 0;
-  margin-left: 0.015em;
-}
-
-@media (max-width: 760px) {
-  .cover .hero-name > span:first-child,
-  .cover .hero-name > span:last-child {
-    letter-spacing: 0.035em;
-  }
-}
-
-/* PVK FINAL HERO TYPOGRAPHY — OPTICAL LETTER SPACING */
-
-/* PUDI and KUMAR need more breathing room between their condensed glyphs. */
-.cover .hero-name > span:first-child,
-.cover .hero-name > span:last-child {
-    letter-spacing: 0.055em !important;
-    font-kerning: none;
-    font-variant-ligatures: none;
-}
-
-/* Keep the established VINAY appearance unchanged. */
-.cover .hero-name > span.name-middle {
-    letter-spacing: 0.022em !important;
-}
-
-/* Keep punctuation attached to KUMAR. */
-.cover .hero-name > span:last-child .name-comma {
-    letter-spacing: 0 !important;
-    margin-left: 0.015em;
-}
-
-/* Tablet and mobile optical adjustments. */
-@media (max-width: 760px) {
-    .cover .hero-name > span:first-child,
-    .cover .hero-name > span:last-child {
-        letter-spacing: 0.05em !important;
-    }
-}
-
-@media (max-width: 390px) {
-    .cover .hero-name > span:first-child,
-    .cover .hero-name > span:last-child {
-        letter-spacing: 0.045em !important;
-    }
-}
-
