@@ -1,0 +1,28 @@
+/* Comic redesign. Loaded last. */
+:root,:root[data-theme]{--display:'Bangers','Barlow Condensed',Impact,sans-serif;--blue:#1d4ed8}
+body{background-image:radial-gradient(rgb(127 127 127/.22) 1px,transparent 1.5px);background-size:10px 10px}
+.masthead{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:18px;padding:12px;background:#ffd400;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #111;font:400 clamp(30px,5vw,62px)/1 var(--display);letter-spacing:.04em}
+.masthead span:nth-child(even){color:#c4121a}
+.cover .cover-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch;margin-block:28px}
+.cover .cover-copy{container-type:inline-size;padding:clamp(20px,3vw,40px);border:4px solid var(--line);box-shadow:8px 8px 0 var(--ink);background:var(--paper-2)}
+.hero-title{margin:22px 0;font:400 clamp(64px,19cqi,150px)/.92 var(--display);letter-spacing:.03em}
+.hero-title b{display:block;width:max-content;font-weight:400;white-space:nowrap;text-shadow:4px 4px 0 var(--blue)}
+.hero-title b *{display:inline!important}
+.hero-title b:nth-child(2){color:var(--red);margin-left:.3em;rotate:-2deg;text-shadow:4px 4px 0 var(--ink)}
+.cover .hero-bubble,.cover .scribble-one,.cover .sticker-purple,.cover::before{display:none}
+.cover .hero-art{margin:0;align-self:center}
+.cover .hero-art .portrait-wrap{height:clamp(360px,42vw,560px)}
+.cover .hero-art .art-frame{border:4px solid var(--line);box-shadow:10px 10px 0 var(--blue),-6px -6px 0 var(--red);rotate:1deg}
+.cover .terminal{margin-block:36px}
+.page-section h2{font-family:var(--display);font-style:normal;font-weight:400;letter-spacing:.03em;line-height:.98;text-shadow:4px 4px 0 rgb(29 78 216/.35)}
+.page-section h2 em{font-style:normal}
+.page-section h3,.chapter-card strong,.strip-card strong,.entry-art{font-family:var(--display);font-style:normal;font-weight:400;letter-spacing:.04em}
+.section-topline{background:#111;color:#fff;border:0;padding:10px 16px;box-shadow:6px 6px 0 var(--red)}
+.chapter-grid{gap:22px}
+.chapter-card,.comic-panel,.journal-entry,.terminal,.strip-card,.process-strip>div{border:4px solid var(--line);box-shadow:8px 8px 0 var(--ink)}
+.chapter-card:nth-child(odd){rotate:-1deg}
+.chapter-card:nth-child(even){rotate:1deg}
+.chapter-card:hover,.chapter-card:focus-visible{rotate:0deg}
+.comic-button,.small-comic-button{border-radius:0;border:3px solid var(--line);box-shadow:4px 4px 0 var(--ink)}
+.origin,.inventions,.contact{background:linear-gradient(rgb(29 78 216/.07),rgb(230 36 41/.07))}
+@media(max-width:860px){.cover .cover-grid{grid-template-columns:minmax(0,1fr)}.cover .hero-art .portrait-wrap{height:min(115vw,520px)}}

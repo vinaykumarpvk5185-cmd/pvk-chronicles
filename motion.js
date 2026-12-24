@@ -11,7 +11,7 @@
 
   const PLAN = [
     ['.issue-strip, .section-topline, .section-back, .final-strip', 'rule'],
-    ['.hero-name > span', 'land'], ['.art-frame', 'wipe'], ['.hero-bubble, .art-sticker', 'pop'],
+    ['.hero-title > b', 'land'], ['.art-frame', 'wipe'], ['.hero-bubble, .art-sticker', 'pop'],
     ['.hero-role, .hero-deck, .hero-actions, .character-fact-box, .process-strip > div', 'rise'],
     ['.chapter-heading h2, .origin h2, .character h2, .inventions h2', 'slide'],
     ['.chapter-card, .mini-panel', 'deal'], ['.chapter-stamp', 'stamp'],

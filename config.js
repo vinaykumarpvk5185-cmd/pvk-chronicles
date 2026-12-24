@@ -15,7 +15,7 @@ window.PVK_CONFIG = Object.freeze({
   themeStorageKey: 'pvk-chronicles-theme',
   introStorageKey: 'pvk-chronicles-intro-seen',
   palettes: {
-    light: { paper: '#f4ecd9', 'paper-2': '#fff8e9', 'paper-3': '#e8dcc2', ink: '#171512', inkSoft: '#514b42', line: '#1c1915', red: '#d83a2e', redDeep: '#a72520', yellow: '#f2c84b', purple: '#9c87b7', green: '#6d8d68', muted: '#786f62', headerBg: 'rgba(244,236,217,.94)', shadow: '7px 7px 0 #171512', shadowSmall: '4px 4px 0 #171512' },
+    light: { paper: '#fdf6e3', 'paper-2': '#fff8e9', 'paper-3': '#e8dcc2', ink: '#111111', inkSoft: '#514b42', line: '#1c1915', red: '#e62429', redDeep: '#a72520', yellow: '#ffd400', purple: '#9c87b7', green: '#6d8d68', muted: '#786f62', headerBg: 'rgba(244,236,217,.94)', shadow: '7px 7px 0 #111111', shadowSmall: '4px 4px 0 #111111' },
     dark: { paper: '#201f20', 'paper-2': '#2b2928', 'paper-3': '#383431', ink: '#f7eedc', inkSoft: '#d5cbb8', line: '#f7eedc', red: '#f05b4b', redDeep: '#d84236', yellow: '#f0ca58', purple: '#b5a0ce', green: '#8eaf84', muted: '#b7ab98', headerBg: 'rgba(32,31,32,.95)', shadow: '7px 7px 0 #0c0b0b', shadowSmall: '4px 4px 0 #0c0b0b' }
   },
   facts: [
